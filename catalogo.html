@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Vestidos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Catálogo de Vestidos</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="carrito.html">Carrito 🛒</a>
+    </nav>
+</header>
+
+<section class="catalogo">
+
+    <div class="producto">
+        <img src="https://via.placeholder.com/300x400" alt="Vestido Floral">
+        <h3>Vestido Floral</h3>
+        <p>39.99 €</p>
+        <button onclick="addToCart('Vestido Floral', 39.99)">Añadir al carrito</button>
+    </div>
+
+    <div class="producto">
+        <img src="https://via.placeholder.com/300x400" alt="Vestido Negro">
+        <h3>Vestido Elegante Negro</h3>
+        <p>49.99 €</p>
+        <button onclick="addToCart('Vestido Elegante Negro', 49.99)">Añadir al carrito</button>
+    </div>
+
+    <div class="producto">
+        <img src="https://via.placeholder.com/300x400" alt="Vestido Rojo">
+        <h3>Vestido Rojo Fiesta</h3>
+        <p>59.99 €</p>
+        <button onclick="addToCart('Vestido Rojo Fiesta', 59.99)">Añadir al carrito</button>
+    </div>
+
+</section>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name, price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Producto añadido al carrito");
+}
+</script>
+
+</body>
+</html>

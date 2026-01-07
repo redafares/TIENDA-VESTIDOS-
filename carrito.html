@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Tu Carrito</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+    </nav>
+</header>
+
+<section class="carrito" id="carrito"></section>
+
+<div class="pago">
+    <h3>Total: <span id="total"></span> €</h3>
+
+    <div id="paypal-button-container"></div>
+</div>
+
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=EUR"></script>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let carritoDiv = document.getElementById("carrito");
+let total = 0;
+
+cart.forEach(item => {
+    carritoDiv.innerHTML += `<p>${item.name} - ${item.price} €</p>`;
+    total += item.price;
+});
+
+document.getElementById("total").innerText = total.toFixed(2);
+
+paypal.Buttons({
+    createOrder: function(data, actions) {
+        return actions.order.create({
+            purchase_units: [{
+                amount: { value: total.toFixed(2) }
+            }]
+        });
+    },
+    onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+            alert("Pago completado por " + details.payer.name.given_name);
+            localStorage.removeItem("cart");
+            window.location.href = "index.html";
+        });
+    }
+}).render('#paypal-button-container');
+</script>
+
+</body>
+</html>
